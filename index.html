@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Reading Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header with library image -->
+    <header>
+        <div class="header-overlay">
+            <div>
+                <h1>How many entrepreneur books <br>can I read in a <span class="typewriter"></span><span class="cursor"></span></h1>
+              </div>
+            
+              <script>
+                const words = ["week!", "month!", "year!" , "lifetime!"];
+                let i = 0; // index des mots
+                let j = 0; // index des lettres
+                let currentWord = "";
+                let isDeleting = false;
+                const speed = 150; // vitesse de frappe
+            
+                const typewriter = document.querySelector('.typewriter');
+            
+                function type() {
+                  if (!isDeleting && j <= words[i].length) {
+                    currentWord = words[i].substring(0, j);
+                    typewriter.textContent = currentWord;
+                    j++;
+                    setTimeout(type, speed);
+                  } else if (isDeleting && j >= 0) {
+                    currentWord = words[i].substring(0, j);
+                    typewriter.textContent = currentWord;
+                    j--;
+                    setTimeout(type, speed / 2);
+                  } else {
+                    isDeleting = !isDeleting;
+                    if (!isDeleting) {
+                      i = (i + 1) % words.length; // passe au mot suivant
+                    }
+                    setTimeout(type, 500);
+                  }
+                }
+            
+                type();
+              </script>
+        </div>
+        
+    <div style="text-align: center">
+            <h4> inspired by <a href="https://indiepa.ge/marclou">Marc Lou</a></h4>
+    </div>
+    </header>
+    
+    <!-- Calculator section -->
+    <section class="calculator">
+        <p>If I read 
+            <select id="timePerDay">
+                <option value="15">15 minutes/day</option>
+                <option value="30">30 minutes/day</option>
+                <option value="60">1 hour/day</option>
+                <option value="120">2 hours/day</option>
+            </select> at 
+            <select id="speed">
+                <option value="200">&#128012; Slow (200 WPM)</option> <!-- 🐌 -->
+                <option value="350">&#128007; Medium (350 WPM)</option> <!-- 🐇 -->
+                <option value="400">&#9889; Fast (400+ WPM)</option> <!-- ⚡ -->
+            </select> for 
+            <select id="duration">
+                <option value="7">1 week</option>
+                <option value="30">1 month</option>
+                <option value="365">1 year</option>
+            </select>, I will read ...
+        </p>
+        
+        <div id="result"></div>
+        <div id="books" class="books-container"></div>
+    </section>
+        
+    <script src="script.js"></script>
+</body>
+</html>
